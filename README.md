@@ -1,6 +1,20 @@
 # CudaSift — GPU-Accelerated SIFT Feature Detection & Matching
 
-**Branch: AdaLovelace** — Optimized for NVIDIA Ada Lovelace architecture (RTX 4060 Ti, sm_89)
+**Branch: integration** of [f-dy/CudaSift](https://github.com/f-dy/CudaSift). It is upstream's [`AdaLovelace`](https://github.com/Celebrandil/CudaSift/tree/AdaLovelace) branch with the open pull requests below merged in, so that they can be used and tested together before upstream merges them. Each pull request can also be reviewed and merged on its own.
+
+| Pull request | What it adds |
+|---|---|
+| [#99](https://github.com/Celebrandil/CudaSift/pull/99) | 15 bug fixes that don't change results on normal inputs, each with a regression test; sanitizer and build-matrix scripts |
+| [#100](https://github.com/Celebrandil/CudaSift/pull/100) | 4 bug fixes that change results |
+| [#101](https://github.com/Celebrandil/CudaSift/pull/101) | Faster CUDA kernels, RANSAC homography estimation on the GPU (`FindHomographyGPU`), and a batch API (`cudaSiftBatch.h`) |
+| [#102](https://github.com/Celebrandil/CudaSift/pull/102) | An Apple Metal backend (`-DUSE_METAL=ON`, Apple silicon M1 or later) with the same API |
+| [#103](https://github.com/Celebrandil/CudaSift/pull/103) | An evaluation on HPatches and on synthetic image pairs (`eval_hpatches`) |
+| [#105](https://github.com/Celebrandil/CudaSift/pull/105) | `ExtractSiftCompat`: extraction compatible with OpenCV, VLFeat and COLMAP, on CUDA |
+| [#106](https://github.com/Celebrandil/CudaSift/pull/106) | `ExtractSiftCompat` on the Metal backend |
+| [#96](https://github.com/Celebrandil/CudaSift/pull/96) (by wtorresc) | Fix of an out-of-bounds access in `FindMaxCorr10` |
+| [#98](https://github.com/Celebrandil/CudaSift/pull/98) (by jackttv) | The batch code reads the point counter that `ComputeOrientations` writes |
+
+The rest of this README describes upstream's `AdaLovelace` branch, with the additions of these pull requests in their own sections.
 
 A high-performance CUDA implementation of the Scale Invariant Feature Transform (SIFT) algorithm. This implementation runs the complete SIFT pipeline on the GPU, achieving sub-millisecond feature extraction on modern NVIDIA hardware.
 
